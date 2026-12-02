@@ -34,7 +34,10 @@ def createRandomNoise(width, height):
     for x in range(width):
         for y in range(height):
             # Replace pass with your random noise logic
-            pass
+            if random.random() < 0.5:
+                im.setPixel(x, y, image.Pixel(0, 0, 0))
+            else:
+                im.setPixel(x, y, image.Pixel(255, 255, 255))
 
     return im
 
@@ -55,7 +58,10 @@ def createWhiteLine(line_num, width, height):
     for x in range(width):
         for y in range(height):
             # Replace pass with your white line logic
-            pass
+            if y == line_num:
+                im.setPixel(x, y, image.Pixel(255, 255, 255))
+            else:
+                im.setPixel(x, y, image.Pixel(0, 0, 0))
 
     return im
 
@@ -75,7 +81,10 @@ def createAlternateLines(gap, width, height):
     for x in range(width):
         for y in range(height):
             # Replace pass with your alternate lines logic
-            pass
+            if y % (gap + 1) == 0:
+                im.setPixel(x, y, image.Pixel(255, 255, 255))
+            else:
+                im.setPixel(x, y, image.Pixel(0, 0, 0))
 
     return im
 
@@ -102,7 +111,12 @@ def decodeImage():
     for x in range(secret.width):
         for y in range(secret.height):
             # Replace pass with your decoding logic
-            pass
+            pixel = secret.getPixel(x, y)
+
+            if pixel.getRed() % 2 == 1:
+                secret.setPixel(x, y, image.Pixel(0, 0, 0))
+            else:
+                secret.setPixel(x, y, image.Pixel(255, 0, 0))
 
     return secret
 
